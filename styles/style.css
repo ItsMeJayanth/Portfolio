@@ -1,0 +1,403 @@
+:root {
+    --primary-color: #8fe78f;
+    /* Cyber Green */
+    --primary-dark: #00cc33;
+    /* Darker Green for text on white if needed */
+    --bg-color: #ffffff;
+    /* White Background */
+    --card-bg: #f9f9f9;
+    /* Light Grey for cards */
+    --text-color: #111111;
+    /* Dark Text */
+    --text-muted: #555555;
+    /* Muted Text */
+    --text-muted: #555555;
+    /* Muted Text */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    /* Glassmorphism background */
+    --card-hover-bg: rgba(255, 255, 255, 0.9);
+    --font-main: 'Inter', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+
+}
+
+.bg-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: url('../assets/images/hero-bg.svg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Utilities */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.about-content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+    color: var(--primary-dark);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid var(--primary-color);
+    color: var(--text-color);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    transition: var(--transition);
+    background: transparent;
+}
+
+.btn:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(0, 255, 65, 0.4);
+}
+
+
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 0;
+    padding: 20px 0;
+    background-color: rgba(255, 255, 255, 0.6);
+    /* More transparent */
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--text-color);
+}
+
+.dot {
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--primary-dark);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 80px;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+    text-align: right;
+    /* Text on right, aligned right or left? Typically left aligned looks better even if block is on right. */
+    text-align: left;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    /* Center in its half */
+    justify-content: flex-start;
+    /* Or shift towards left */
+}
+
+.greeting {
+    font-family: var(--font-mono);
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.name {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    font-weight: 800;
+    color: var(--text-color);
+    line-height: 1.1;
+}
+
+.role {
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-family: var(--font-mono);
+    min-height: 1.6em;
+    /* Prevent layout shift */
+}
+
+.description {
+    max-width: 500px;
+    margin-bottom: 40px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Photo Frame & </> Symbol */
+.img-wrapper {
+    width: 380px;
+    height: 450px;
+    /* Rectangular portrait or Square? User asked for "square frame" */
+    width: 400px;
+    height: 400px;
+    position: relative;
+    border: 4px solid var(--text-color);
+    /* Black/Dark border as requested "familiar with developer" */
+    box-shadow: 20px 20px 0 var(--primary-color);
+    /* Green shadow offset */
+    transition: var(--transition);
+}
+
+.img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    /* Crop to chest level usually means focusing on top part */
+    filter: grayscale(0%);
+    /* Full color or consistent style? Let's keep color now as white theme makes grayscale looks sad */
+}
+
+/* The </> symbol */
+.img-wrapper::after {
+    content: '</>';
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background-color: var(--text-color);
+    color: var(--primary-color);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.5rem;
+    padding: 10px 20px;
+    border: 2px solid var(--bg-color);
+    /* Separator */
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+
+/* Skills */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.skill-card {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(5px);
+    padding: 15px;
+    /* Smaller height */
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--text-color);
+    border-radius: 8px;
+    /* Softer edges */
+}
+
+.skill-card:hover {
+    background-color: var(--card-hover-bg);
+    border-color: var(--primary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 255, 65, 0.2);
+}
+
+/* Contact */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.contact-item {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    /* Smaller height */
+    border-left: 4px solid var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+    border-radius: 0 8px 8px 0;
+}
+
+.contact-item:hover {
+    transform: translateX(5px);
+    background-color: var(--card-hover-bg);
+}
+
+.contact-item h3 {
+    margin-bottom: 10px;
+    color: var(--text-color);
+    font-family: var(--font-mono);
+}
+
+.contact-item p {
+    color: var(--text-muted);
+}
+
+.contact-item a {
+    color: var(--primary-dark);
+    border-bottom: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.contact-item a:hover {
+    border-color: var(--primary-dark);
+}
+
+/* Footer */
+/* Footer */
+.footer {
+    padding: 30px 0;
+    text-align: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-image {
+        order: -1;
+        /* Image top on mobile */
+        justify-content: center;
+    }
+
+    .img-wrapper {
+        width: 280px;
+        height: 280px;
+    }
+
+    .name {
+        font-size: 3rem;
+    }
+
+    .nav-links {
+        display: none;
+        /* Implement JS toggle for visibility */
+    }
+
+    .hamburger {
+        display: block;
+        cursor: pointer;
+    }
+
+    .hamburger .bar {
+        display: block;
+        width: 25px;
+        height: 3px;
+        margin: 5px auto;
+        background-color: var(--text-color);
+        transition: var(--transition);
+    }
+}
