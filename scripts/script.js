@@ -59,4 +59,27 @@ document.addEventListener('DOMContentLoaded', () => {
             loop: true
         });
     }
+
+
+    // Mobile Navigation Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const navLinksItems = document.querySelectorAll('.nav-links li');
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+
+            // Hamburger Animation class toggle (for potential future CSS)
+            hamburger.classList.toggle('toggle');
+        });
+
+        // Close menu when link is clicked
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('nav-active');
+                hamburger.classList.remove('toggle');
+            });
+        });
+    }
 });

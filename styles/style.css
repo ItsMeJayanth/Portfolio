@@ -383,13 +383,42 @@ ul {
     }
 
     .nav-links {
-        display: none;
-        /* Implement JS toggle for visibility */
+        position: absolute;
+        right: 0px;
+        height: 100vh;
+        top: 0;
+        background-color: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(15px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 50%;
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in-out;
+        box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+        padding-top: 60px;
+        /* Space for close button/hamburger if needed */
+        z-index: 1000;
+    }
+
+    .nav-links li {
+        margin: 25px 0;
+        opacity: 0;
+        /* Animate this in JS if we want, or just leave visible. Let's make them visible by default for now */
+        opacity: 1;
+    }
+
+    .nav-links.nav-active {
+        transform: translateX(0%);
     }
 
     .hamburger {
         display: block;
         cursor: pointer;
+        z-index: 1001;
+        /* Ensure above the menu */
+        position: relative;
     }
 
     .hamburger .bar {
